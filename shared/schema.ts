@@ -195,6 +195,9 @@ export const insertTicketSchema = createInsertSchema(tickets).omit({
   ticketNumber: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  scheduledDate: z.coerce.date().optional(),
+  price: z.coerce.number().optional(),
 });
 
 export const insertRouteSchema = createInsertSchema(routes).omit({
