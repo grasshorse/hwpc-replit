@@ -20,11 +20,16 @@ import type { Customer, Technician, ServiceType } from "@shared/schema";
 import type { TicketFormData } from "@/lib/types";
 
 const ticketFormSchema = insertTicketSchema.extend({
-  scheduledDate: z.string().optional(),
-  scheduledTime: z.string().optional(),
-  price: z.string().optional(),
+  scheduledDate: z.string().optional().or(z.literal("")),
+  scheduledTime: z.string().optional().or(z.literal("")),
+  price: z.string().optional().or(z.literal("")),
   priority: z.enum(['low', 'normal', 'high', 'urgent']).default('normal'),
-});
+}).transform((data) => ({
+  ...data,
+  scheduledDate: data.scheduledDate && data.scheduledDate !== "" ? data.scheduledDate : undefined,
+  scheduledTime: data.scheduledTime && data.scheduledTime !== "" ? data.scheduledTime : undefined,
+  price: data.price && data.price !== "" ? data.price : undefined,
+}));
 
 interface NewTicketModalProps {
   open: boolean;
@@ -65,15 +70,25 @@ export default function NewTicketModal({ open, onOpenChange }: NewTicketModalPro
   const createTicketMutation = useMutation({
     mutationFn: async (data: TicketFormData) => {
       const submitData = {
-        ...data,
+        customerId: data.customerId,
+        serviceTypeId: data.serviceTypeId,
+        priority: data.priority,
+        status: 'pending',
         scheduledDate: data.scheduledDate ? new Date(data.scheduledDate) : undefined,
+        scheduledTime: data.scheduledTime || undefined,
         price: data.price ? parseFloat(data.price) : undefined,
         technicianId: data.technicianId === "unassigned" ? undefined : data.technicianId || undefined,
         serviceAddress: data.serviceAddress || undefined,
         description: data.description || undefined,
         notes: data.notes || undefined,
       };
-      return await apiRequest('POST', '/api/tickets', submitData);
+      
+      // Remove undefined values
+      const cleanedData = Object.fromEntries(
+        Object.entries(submitData).filter(([_, value]) => value !== undefined)
+      );
+      
+      return await apiRequest('POST', '/api/tickets', cleanedData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/tickets"] });
