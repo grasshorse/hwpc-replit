@@ -68,7 +68,7 @@ export default function NewTicketModal({ open, onOpenChange }: NewTicketModalPro
         ...data,
         scheduledDate: data.scheduledDate ? new Date(data.scheduledDate) : undefined,
         price: data.price ? parseFloat(data.price) : undefined,
-        technicianId: data.technicianId || undefined,
+        technicianId: data.technicianId === "unassigned" ? undefined : data.technicianId || undefined,
         serviceAddress: data.serviceAddress || undefined,
         description: data.description || undefined,
         notes: data.notes || undefined,
@@ -188,7 +188,7 @@ export default function NewTicketModal({ open, onOpenChange }: NewTicketModalPro
                   <SelectValue placeholder="Select technician..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Unassigned</SelectItem>
+                  <SelectItem value="unassigned">Unassigned</SelectItem>
                   {technicians?.map((technician) => (
                     <SelectItem key={technician.id} value={technician.id}>
                       {technician.name}
