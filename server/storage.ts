@@ -501,7 +501,11 @@ export class DatabaseStorage implements IStorage {
       await db.insert(billItems).values(
         items.map(item => ({
           billId: bill.id,
-          ...item
+          ticketId: item.ticketId,
+          description: item.description,
+          quantity: item.quantity,
+          unitPrice: item.unitPrice.toString(),
+          totalPrice: item.totalPrice.toString()
         }))
       );
     }
@@ -567,7 +571,7 @@ export class DatabaseStorage implements IStorage {
       activeCustomers: activeCustomersResult.count,
       pendingTickets: pendingTicketsResult.count,
       completedToday: completedTodayResult.count,
-      monthlyRevenue: parseFloat(monthlyRevenueResult[0]?.total || '0'),
+      monthlyRevenue: parseFloat(monthlyRevenueResult.total || '0'),
     };
   }
 }

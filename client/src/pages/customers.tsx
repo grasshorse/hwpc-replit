@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Search, Plus, Phone, Mail, MapPin, Edit, Trash2 } from "lucide-react";
+import { Search, Plus, Phone, Mail, MapPin, Edit, Trash2, Users } from "lucide-react";
 import { queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import NewCustomerModal from "@/components/modals/new-customer-modal";
